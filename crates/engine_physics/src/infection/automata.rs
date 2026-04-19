@@ -6,8 +6,7 @@ use glam::IVec3;
 use rand::Rng;
 use serde::{Deserialize, Serialize};
 
-/// Placeholder type for strain identification.
-pub type StrainType = u8;
+use super::strain::StrainType;
 
 /// State of infection for a single block.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
@@ -304,7 +303,7 @@ mod tests {
         let mut engine = InfectionEngine::new();
         let pos = IVec3::new(0, 0, 0);
 
-        engine.expose(pos, 1);
+        engine.expose(pos, StrainType::CreepingMold);
 
         assert_eq!(engine.get_state(pos), InfectionState::Exposed);
     }
@@ -314,7 +313,7 @@ mod tests {
         let mut engine = InfectionEngine::new();
         let pos = IVec3::new(0, 0, 0);
 
-        engine.expose(pos, 1);
+        engine.expose(pos, StrainType::CreepingMold);
 
         // Advance ticks until incubation completes
         for _ in 0..10 {
@@ -329,7 +328,7 @@ mod tests {
         let mut engine = InfectionEngine::new();
         let pos = IVec3::new(0, 0, 0);
 
-        engine.expose(pos, 1);
+        engine.expose(pos, StrainType::CreepingMold);
 
         // Advance through incubation (10 ticks) + colonization (20 ticks)
         for _ in 0..30 {
@@ -349,7 +348,7 @@ mod tests {
         engine.set_porosity(neighbor, 1.0);
         engine.set_moisture(neighbor, 1.0);
 
-        engine.expose(origin, 1);
+        engine.expose(origin, StrainType::CreepingMold);
 
         // Advance to infected state
         for _ in 0..10 {
@@ -386,7 +385,7 @@ mod tests {
             engine.set_porosity(neighbor, 0.0);
         }
 
-        engine.expose(origin, 1);
+        engine.expose(origin, StrainType::CreepingMold);
 
         // Run through full cycle
         for _ in 0..50 {
@@ -418,7 +417,7 @@ mod tests {
             let neighbor = IVec3::new(1, 0, 0);
             engine.set_porosity(neighbor, 0.5);
             engine.set_moisture(neighbor, 1.0);
-            engine.expose(origin, 1);
+            engine.expose(origin, StrainType::CreepingMold);
             for _ in 0..15 {
                 engine.advance_tick();
             }
@@ -430,7 +429,7 @@ mod tests {
             let mut engine = InfectionEngine::new();
             engine.set_porosity(neighbor, 0.5);
             engine.set_moisture(neighbor, 0.0);
-            engine.expose(origin, 1);
+            engine.expose(origin, StrainType::CreepingMold);
             for _ in 0..15 {
                 engine.advance_tick();
             }
@@ -458,7 +457,7 @@ mod tests {
         engine.blocks.get_mut(&pos).unwrap().state = InfectionState::Dead;
 
         // Try to expose it
-        engine.expose(pos, 1);
+        engine.expose(pos, StrainType::CreepingMold);
 
         // Should still be dead
         assert_eq!(engine.get_state(pos), InfectionState::Dead);
@@ -479,8 +478,8 @@ mod tests {
         let pos2 = IVec3::new(100, 100, 100);
 
         // Expose with different strains
-        engine.expose(pos1, 1);
-        engine.expose(pos2, 2);
+        engine.expose(pos1, StrainType::CreepingMold);
+        engine.expose(pos2, StrainType::RustBlight);
 
         // Both should be exposed
         assert_eq!(engine.get_state(pos1), InfectionState::Exposed);
@@ -496,8 +495,8 @@ mod tests {
         assert_eq!(engine.get_state(pos2), InfectionState::Exposed);
 
         // Verify strains are tracked
-        assert_eq!(engine.blocks.get(&pos1).unwrap().strain, Some(1));
-        assert_eq!(engine.blocks.get(&pos2).unwrap().strain, Some(2));
+        assert_eq!(engine.blocks.get(&pos1).unwrap().strain, Some(StrainType::CreepingMold));
+        assert_eq!(engine.blocks.get(&pos2).unwrap().strain, Some(StrainType::RustBlight));
     }
 
     #[test]
@@ -505,7 +504,7 @@ mod tests {
         let mut engine = InfectionEngine::new();
         let pos = IVec3::new(0, 0, 0);
 
-        engine.expose(pos, 1);
+        engine.expose(pos, StrainType::CreepingMold);
 
         // Advance to just before transition
         for _ in 0..9 {

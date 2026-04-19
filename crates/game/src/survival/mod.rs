@@ -2,6 +2,7 @@
 
 mod combat;
 mod death;
+mod exposure;
 mod health;
 mod hunger;
 mod mining;
@@ -11,6 +12,11 @@ pub use combat::{
 };
 pub use death::{
     DeathCause, DeathHandler, DeathResult, DroppedItem, ITEM_DESPAWN_TIME, PICKUP_DELAY_SECS,
+};
+pub use exposure::{
+    ExposureEffect, SporeExposure, DEFAULT_EXPOSURE_RATE, DEFAULT_RECOVERY_RATE,
+    DECONTAMINATION_DURABILITY_RESTORE, MASK_DEGRADATION_RATE, MAX_MASK_FILTER,
+    THRESHOLD_COUGHING, THRESHOLD_CRITICAL, THRESHOLD_DEATH, THRESHOLD_HALLUCINATIONS,
 };
 pub use health::{DamageSource, Health};
 pub use hunger::Hunger;

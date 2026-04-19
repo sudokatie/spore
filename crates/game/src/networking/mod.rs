@@ -1,6 +1,9 @@
 //! Client-side networking for multiplayer.
 
 pub mod commands;
+pub mod infection_sync;
+
+pub use infection_sync::InfectionSync;
 
 use std::time::Duration;
 

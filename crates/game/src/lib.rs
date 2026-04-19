@@ -4,6 +4,7 @@
 
 pub mod ai;
 pub mod building;
+pub mod containment;
 pub mod crafting;
 pub mod ecs;
 pub mod entities;

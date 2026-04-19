@@ -871,6 +871,8 @@ version = "0.1.0"
 dependencies = [
  "engine_core",
  "glam",
+ "rand",
+ "serde",
  "thiserror 2.0.18",
  "tracing",
 ]
@@ -1566,42 +1568,6 @@ dependencies = [
  "send_wrapper",
  "symphonia",
  "triple_buffer",
-]
-
-[[package]]
-name = "lattice_game"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "engine_ai",
- "engine_audio",
- "engine_core",
- "engine_network",
- "engine_physics",
- "engine_render",
- "engine_ui",
- "engine_world",
- "glam",
- "hecs",
- "ron",
- "serde",
- "serde_json",
- "thiserror 2.0.18",
- "tracing",
-]
-
-[[package]]
-name = "lattice_server"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "engine_ai",
- "engine_core",
- "engine_network",
- "engine_world",
- "glam",
- "tokio",
- "tracing",
 ]
 
 [[package]]
@@ -3025,6 +2991,42 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "eda41003dc44290527a59b13432d4a0379379fa074b70174882adfbdfd917844"
 dependencies = [
  "bitflags 2.11.0",
+]
+
+[[package]]
+name = "spore_game"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "engine_ai",
+ "engine_audio",
+ "engine_core",
+ "engine_network",
+ "engine_physics",
+ "engine_render",
+ "engine_ui",
+ "engine_world",
+ "glam",
+ "hecs",
+ "ron",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.18",
+ "tracing",
+]
+
+[[package]]
+name = "spore_server"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "engine_ai",
+ "engine_core",
+ "engine_network",
+ "engine_world",
+ "glam",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]

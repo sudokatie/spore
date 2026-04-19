@@ -10,3 +10,4 @@ pub mod entities;
 pub mod inventory;
 pub mod networking;
 pub mod survival;
+pub mod world;

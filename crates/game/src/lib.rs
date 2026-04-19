@@ -8,6 +8,7 @@ pub mod containment;
 pub mod crafting;
 pub mod ecs;
 pub mod entities;
+pub mod fire;
 pub mod inventory;
 pub mod networking;
 pub mod survival;

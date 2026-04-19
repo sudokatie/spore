@@ -9,6 +9,7 @@ pub mod creatures;
 pub mod crafting;
 pub mod ecs;
 pub mod entities;
+pub mod equipment;
 pub mod fire;
 pub mod infection;
 pub mod inventory;
